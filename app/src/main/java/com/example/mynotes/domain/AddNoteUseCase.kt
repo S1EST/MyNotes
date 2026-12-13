@@ -7,7 +7,7 @@ class AddNoteUseCase @Inject constructor(
 ){
     suspend operator fun invoke (
         title : String,
-        content : ContentItem,
+        content : List<ContentItem>,
         isPinned : Boolean,
         upDateTime : Long
         ){

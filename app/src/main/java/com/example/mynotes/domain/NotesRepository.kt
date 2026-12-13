@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.Flow
 interface NotesRepository {
     suspend fun addNotes (
         title : String,
-        content : ContentItem,
+        content : List <ContentItem>,
         isPinned : Boolean,
         upDateTime : Long
     )
@@ -16,7 +16,7 @@ interface NotesRepository {
 
    suspend fun editNotes(notes: Notes)
 
-   suspend fun switchStatusNotes (isPinned: Boolean)
+   suspend fun switchStatusNotes (noteId : Int)
 
     fun getAllNote () : Flow <List<Notes>>
 
