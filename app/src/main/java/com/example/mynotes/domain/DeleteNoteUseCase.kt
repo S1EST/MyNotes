@@ -1,4 +1,11 @@
 package com.example.mynotes.domain
 
-class DeleteNoteUseCase {
+import javax.inject.Inject
+
+class DeleteNoteUseCase @Inject constructor(
+    private val repository: NotesRepository
+) {
+    suspend operator fun invoke (idNotes : Int){
+        repository.deleteNotes(idNotes)
+    }
 }
