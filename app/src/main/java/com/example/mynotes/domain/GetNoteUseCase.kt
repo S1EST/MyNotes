@@ -6,7 +6,7 @@ import javax.inject.Inject
 class GetNoteUseCase @Inject constructor(
     private val repository: NotesRepository
 ){
-     operator fun invoke () : Flow<List<Notes>> {
-        return repository.getAllNote()
+    suspend operator fun invoke (id : Int) : Notes {
+        return repository.getNote(id)
     }
 }

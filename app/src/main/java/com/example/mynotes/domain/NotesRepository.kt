@@ -9,6 +9,7 @@ interface NotesRepository {
         isPinned : Boolean,
         upDateTime : Long
     )
+    suspend fun getNote(idNotes: Int) : Notes
 
    suspend fun deleteNotes(idNotes : Int)
 
@@ -16,7 +17,7 @@ interface NotesRepository {
 
    suspend fun editNotes(notes: Notes)
 
-   suspend fun switchStatusNotes (noteId : Int)
+   suspend fun switchStatusNotes (idNotes : Int)
 
     fun getAllNote () : Flow <List<Notes>>
 
