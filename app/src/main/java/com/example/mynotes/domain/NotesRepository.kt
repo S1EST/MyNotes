@@ -20,6 +20,4 @@ interface NotesRepository {
    suspend fun switchStatusNotes (idNotes : Int)
 
     fun getAllNote () : Flow <List<Notes>>
-
-
 }
