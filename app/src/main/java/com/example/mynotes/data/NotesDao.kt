@@ -3,8 +3,12 @@ package com.example.mynotes.data
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 import com.example.mynotes.domain.ContentItem
+import com.example.mynotes.domain.Notes
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface NotesDao {
@@ -31,21 +35,24 @@ interface NotesDao {
     //    Это значит: найти заголовки, где слово «кот» может быть в начале, в середине или в конце
 
 
-    @Insert("")
-    fun addNote(title : String, content : List<ContentItem>, isPinned : Boolean, upDateTime : Long)
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun addNote(noteDbModel: NoteDbModel)
 
     @Query("SELECT * FROM notes ORDER BY upDateTime DESC")
-    fun getAllNote () : NoteDbModel
+    fun getAllNote () : Flow<List<NoteDbModel>>
 
-    @Delete("")
-    fun deleteNote (id : Int) : NoteDbModel
+    @Query("DELETE FROM notes WHERE id = :id")
+    suspend fun deleteNote (id : Int)
 
-    @Query("")
-    fun getNote () : NoteDbModel
+    @Query("SELECT * FROM notes WHERE id =:id")
+    suspend fun getNote (id: Int)  : NoteDbModel?
 
-    @Query("")
-    fun searchNote() : NoteDbModel
+    @Query("SELECT * FROM notes WHERE title LIKE  '%' || :search || '%' ")
+    fun searchNote(search : String) : Flow <List<NoteDbModel>>
 
-    @Query("")
-    fun switchPinnedStatus
+    @Query("UPDATE notes SET isPinned = NOT isPinned WHERE id =:noteId")
+    suspend fun switchPinnedStatus(noteId : Int)
+
+    @Update(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun editNote(NoteDbModel: NoteDbModel)
 }
